@@ -62,12 +62,38 @@ Initial access is obtained via the **Metasploit Drupalgeddon2 module**, after wh
 
 ## Reconnaissance and Initial Access
 
-Before the questions can be answered, an initial foothold on the machine is needed.
+A short set of go-to commands worth memorizing for the eJPT and for any beginner-level box like DC-1. These cover host discovery, port/service scanning, and basic web enumeration — the same commands used throughout the reconnaissance steps below.
 
-### Nmap scan
+**Host discovery**
 
 ```bash
-nmap -A -T4 <TARGET_IP>
+netdiscover
+# or
+arp-scan -l
+```
+
+**Combination scan (Nmap)** — full port range, default scripts, version detection, all output formats:
+
+```bash
+nmap -Pn -p- -sC -sV <TARGET_IP> -vvv -oA nmap_full
+```
+
+**Basic directory scan (Gobuster)**
+
+```bash
+gobuster dir -u http://<TARGET_IP>/ -w /usr/share/wordlists/dirb/common.txt
+```
+
+**Basic directory scan (Dirb)**
+
+```bash
+dirb http://<TARGET_IP>
+```
+
+> These four categories — host discovery, full port scan, and two web directory brute-forcers — cover the first few minutes of almost any eJPT-style box, DC-1 included.
+
+---
+
 ```
 
 **Key findings:**
