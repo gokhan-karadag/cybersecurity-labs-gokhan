@@ -8,13 +8,13 @@ Learn about and use Hydra, a fast network logon cracker, to bruteforce and obtai
 
 # Task 1 - The Introduction Section!
 
-## What do we need for the Black box?
+## What information does the lab give us, and what do we need to find out?
 
-First, we need things like usernames, passwords, hostnames, IP addresses, port numbers, logs, machine names, etc.
+TryHackMe gives us the target IP address and the username molly. Our goal is to find two flags, one through the web application and one through SSH.
 
-## Today, what will we learn from this CTF?
+**What will we learn in this lab?**
 
-From this CTF task focused on Hydra, you can learn and practice a variety of cybersecurity skills and concepts, including:
+We’ll learn how Hydra uses a password list to test logins, how a web form reports a failed login, and how web authentication differs from SSH authentication.
 
 ### 1. Using Hydra
 
