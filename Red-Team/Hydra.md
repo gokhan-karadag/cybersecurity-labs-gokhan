@@ -5,7 +5,52 @@ Learn about and use Hydra, a fast network logon cracker, to bruteforce and obtai
 <img width="1159" height="211" alt="image" src="https://github.com/user-attachments/assets/995f741e-7d23-404d-9a72-96a7d86a8079" />
 
 ---
+## Table of Contents
 
+- [Task 1 - The Introduction Section!](#task-1---the-introduction-section)
+  - [What information does the lab give us, and what do we need to find out?](#what-information-does-the-lab-give-us-and-what-do-we-need-to-find-out)
+  - [Related INE Labs](#related-ine-labs)
+- [Task 2 - Netdiscover](#task-2---netdiscover)
+  - [Basic Usage](#basic-usage)
+  - [Specifying Network Interface](#specifying-network-interface)
+  - [Scanning Specific Network Range](#scanning-specific-network-range)
+  - [Passive Mode](#passive-mode)
+  - [Active Mode](#active-mode)
+  - [Customizing ARP Request Timing](#customizing-arp-request-timing)
+  - [Using a File for Custom MAC Address Vendor List](#using-a-file-for-custom-mac-address-vendor-list)
+  - [Summary & Combining Options](#summary)
+- [Task 3 - Nmap_full](#task-3---nmap_full)
+  - [Basic Scanning](#basic-scanning)
+  - [Port Scanning](#port-scanning)
+  - [Service and Version Detection](#service-and-version-detection)
+  - [Stealth and Aggressive Scanning](#stealth-and-aggressive-scanning)
+  - [Timing and Verbosity](#timing-and-verbosity)
+  - [Output Formats](#output-formats)
+  - [Combination Scans (Golden Searches)](#combination-scans-golden-searches)
+- [Task 4 – Gobuster](#task-4--gobuster)
+  - [1. Directory Scanning](#1-directory-scanning)
+  - [2. Searching for Specific File Extensions](#2-searching-for-specific-file-extensions)
+  - [3. Displaying Full URLs](#3-displaying-full-urls)
+  - [4. DNS Subdomain Enumeration](#4-dns-subdomain-enumeration)
+  - [5. Virtual Host Enumeration](#5-virtual-host-enumeration)
+  - [6. URL Fuzzing](#6-url-fuzzing)
+  - [7. Gobuster Help](#7-gobuster-help)
+- [Task 5 - Dirb](#task-5---dirb)
+  - [Basic Directory Scanning](#basic-directory-scanning)
+  - [Using a Custom Wordlist](#using-a-custom-wordlist)
+  - [Scanning for Specific File Extensions](#scanning-for-specific-file-extensions)
+  - [Scanning Using a Proxy](#scanning-using-a-proxy)
+  - [HTTPS Scanning](#https-scanning)
+  - [Detailed Output and Reporting](#detailed-output-and-reporting)
+- [Task 6 - Hydra Introduction](#task-6---hydra-introduction)
+  - [What is Hydra?](#what-is-hydra)
+  - [Additional Resource & Cheatsheet](#additional-resource)
+- [Task 7 - Using Hydra!](#task-7---using-hydra)
+  - [Connecting to the Machine](#connecting-to-the-machine)
+  - [Hydra Commands (SSH & Post Web Form)](#hydra-commands)
+- [Flag 1](#flag-1)
+- [Flag 2](#flag-2)
+  
 # Task 1 - The Introduction Section!
 
 ## What information does the lab give us, and what do we need to find out?
