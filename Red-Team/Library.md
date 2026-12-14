@@ -7,7 +7,23 @@ boot2root machine for FIT and bsides guatemala CTF
 <img width="1507" height="233" alt="image" src="https://github.com/user-attachments/assets/9c09d0ad-0d57-4f70-afa5-334cd464765b" />
 
 ---
+## Table of Contents
 
+- [Task 1 – Introduction](#task-1---introduction)
+- [Task 2 – Library](#task-2---library)
+  - [Initial Enumeration](#2-nmap-scan)
+  - [Web Server Analysis](#3-web-server-analysis)
+  - [Brute Force Attack (Hydra)](#4-brute-force-attack-with-hydra)
+  - [SSH Access](#5-ssh-access)
+  - [User Flag (user.txt)](#1-usertxt)
+  - [Privilege Escalation](#6-privilege-escalation)
+  - [GTFOBins](#gtfobin)
+  - Root Flag (root.txt)
+    - [Method 1](#1-way-roottxt)
+    - [Method 2](#2-way-roottxt)
+    - [Method 3](#3-way-roottxt)
+
+---
 # Task 1 - Introduction
 
 Before proceeding with the following tasks, start the attached virtual machine by clicking the Start Machine button below.
