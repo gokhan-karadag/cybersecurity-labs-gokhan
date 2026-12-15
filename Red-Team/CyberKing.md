@@ -1,4 +1,4 @@
-# Penetration Test Report — "Cyborg" Target System
+# Cyborg
 
 - **Classification:** Internal — Confidential
 - **Engagement Type:** Black-box Penetration Test (CTF Simulation)
