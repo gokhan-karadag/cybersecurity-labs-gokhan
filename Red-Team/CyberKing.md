@@ -22,6 +22,197 @@
 - [4. Risk Summary](#4-risk-summary)
 - [5. Remediation Recommendations](#5-remediation-recommendations)
 - [6. Conclusion](#6-conclusion)
+- [7. Lab Questions & Answers](#7-lab-questions--answers)
+
+---
+
+## 1. Executive Summary
+
+This assessment on `MACHINE_IP` identified chained misconfigurations—starting from an exposed backup archive (`archive.tar`) and leaked hash, leading to plaintext credentials and a `NOPASSWD` `sudo` script—enabling full compromise up to `root`.
+
+| # | Finding | Risk Level |
+| :- | :--- | :---: |
+| 1 | Unauthenticated access to `archive.tar` over HTTP | High |
+| 2 | Exposed password hash in configuration file | High |
+| 3 | Weak password vulnerable to dictionary attack | Medium |
+| 4 | Plaintext credentials stored on filesystem | High |
+| 5 | Unsanitized command execution via `sudo` script | Critical |
+
+Chained configuration flaws turned multiple moderate/high issues into full system compromise.
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+## 2. Scope & Methodology
+
+Executed across five PTES phases: reconnaissance/enumeration, vulnerability analysis, initial access, privilege escalation, and remediation reporting.
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+## 3. Technical Findings
+
+### 3.1 Reconnaissance & Service Enumeration
+
+Port and service discovery identified two open TCP ports: `22` (`ssh`) and `80` (`http`).
+
+```bash
+nmap -p- -sV -T4 -oN fullscan MACHINE_IP
+```
+
+| Port | Protocol | Service | Notes |
+| :--- | :--- | :--- | :--- |
+| `22` | TCP | `ssh` | Remote access service |
+| `80` | TCP | `http` | Web application service |
+
+> **Assessment:** HTTP (`80/tcp`) served as the primary initial entry surface.
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+### 3.2 Web Application Enumeration
+
+Directory review identified `/admin/` (with `/admin/admin.html` referencing candidate users and `archive.tar` / `music_archive`) and `/etc/` exposure.
+
+```bash
+gobuster dir -u http://MACHINE_IP -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt
+```
+
+> **Assessment:** Exposed paths and archive clues guided subsequent backup and credential review.
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+### 3.3 Sensitive Data Exposure — Backup Archive Analysis
+
+Extracting `archive.tar` revealed a BorgBackup repository structure, while `/etc/squid/squid.conf` contained an `$apr1$` hash for `music_archive` susceptible to offline dictionary testing.
+
+```bash
+tar -xvf archive.tar
+```
+
+> **Assessment:** Leaked hashes and weak passphrases undermined backup confidentiality.
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+### 3.4 Credential Harvesting — BorgBackup Repository Extraction
+
+Extracting the repository exposed plaintext credentials for `alex` in `/home/alex/Documents/note.txt`.
+
+```bash
+borg extract /path/to/final_archive::music_archive
+```
+
+> **Assessment:** Plaintext credentials inside backups allow single-layer compromise to cascade.
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+### 3.5 Initial Access — SSH Authentication
+
+Authenticated via SSH as `alex` and retrieved `user.txt` (`flag{1_hop3_y0u_ke3p_th3_arch1v3s_saf3}`).
+
+```bash
+ssh alex@MACHINE_IP
+```
+
+- **Status:** Successful (*Initial Access*).
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+### 3.6 Privilege Escalation — Sudo Misconfiguration / Command Injection
+
+`sudo -l` showed `NOPASSWD` execution of `/etc/mp3backups/backup.sh` as `root`, where `-c` input lacked sanitization, allowing privilege escalation and retrieval of `root.txt` (`flag{Than5s_f0r_play1ng_H0p£_y0u_enJ053d}`).
+
+> **Assessment:** Unsanitized privileged script execution enabled full `root` access.
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+## 4. Risk Summary
+
+| Finding | Impact | Exploitability | Overall Risk |
+| :--- | :--- | :--- | :---: |
+| Unauthenticated `archive.tar` access | High | Easy | High |
+| Exposed password hash | High | Easy | High |
+| Weak password | Medium | Easy | Medium |
+| Plaintext credentials | High | Medium | High |
+| Unsanitized `sudo` script execution | Critical | Easy | Critical |
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+## 5. Remediation Recommendations
+
+| # | Recommendation | Description |
+| :- | :--- | :--- |
+| 1 | **Web Hardening** | Restrict `/admin/` and block web access to `/etc` and backup archives. |
+| 2 | **Secrets Management** | Remove hashes and plaintext credentials from configs/files; use a secrets manager. |
+| 3 | **Password & Auth Controls** | Enforce strong passwords and enable MFA where supported. |
+| 4 | **Sudo & File Hardening** | Avoid `NOPASSWD` arbitrary command inputs, enforce strict argument validation, and restrict file permissions. |
+| 5 | **Patching & Logging** | Keep services patched and monitor `sudo`, auth, and sensitive path access. |
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+## 6. Conclusion
+
+Chained misconfigurations across web exposure, credential handling, and privileged scripts led to full compromise, highlighting the value of defense in depth and least privilege.
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+## 7. Lab Questions & Answers
+
+| Question | Answer |
+| :--- | :--- |
+| Scan the machine, how many ports are open? | `2` |
+| What service is running on port 22? | `ssh` |
+| What service is running on port 80? | `http` |
+| What is the user.txt flag? | `flag{1_hop3_y0u_ke3p_th3_arch1v3s_saf3}` |
+| What is the root.txt flag? | `flag{Than5s_f0r_play1ng_H0p£_y0u_enJ053d}` |
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+<sub>Prepared by CyberKing — for authorized security assessment and educational purposes only.</sub>[cite: 6]
+
+- **Classification:** Internal — Confidential
+- **Engagement Type:** Black-box Penetration Test (CTF Simulation)
+- **Target:** `MACHINE_IP`
+- **Tester:** CyberKing
+- **Date:** December 15, 2026
+
+---
+
+## Table of Contents
+
+- [1. Executive Summary](#1-executive-summary)
+- [2. Scope & Methodology](#2-scope--methodology)
+- [3. Technical Findings](#3-technical-findings)
+  - [3.1 Reconnaissance & Service Enumeration](#31-reconnaissance--service-enumeration)
+  - [3.2 Web Application Enumeration](#32-web-application-enumeration)
+  - [3.3 Sensitive Data Exposure — Backup Archive Analysis](#33-sensitive-data-exposure--backup-archive-analysis)
+  - [3.4 Credential Harvesting — BorgBackup Repository Extraction](#34-credential-harvesting--borgbackup-repository-extraction)
+  - [3.5 Initial Access — SSH Authentication](#35-initial-access--ssh-authentication)
+  - [3.6 Privilege Escalation — Sudo Misconfiguration / Command Injection](#36-privilege-escalation--sudo-misconfiguration--command-injection)
+- [4. Risk Summary](#4-risk-summary)
+- [5. Remediation Recommendations](#5-remediation-recommendations)
+- [6. Conclusion](#6-conclusion)
 
 ---
 
